@@ -7,7 +7,7 @@ from pathlib import Path
 from .content_loader import build_review_context, inspect_input, print_inspection
 from .manual_review import create_manual_review
 from .prompt_runner import load_model_config, load_prompt_config, run_prompts
-from .report_generator import generate_report
+from .report_generator import generate_report, generate_sanitized_portfolio_report
 from .utils import ensure_dir, make_run_id, read_json, utc_now_iso, write_json
 
 
@@ -25,6 +25,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_create_review(args)
         if args.command == "report":
             return cmd_report(args)
+        if args.command == "export-sanitized":
+            return cmd_export_sanitized(args)
     except Exception as exc:  # noqa: BLE001 - CLI should show concise user-facing errors.
         print(f"Error: {exc}", file=sys.stderr)
         return 1
@@ -68,6 +70,11 @@ def build_parser() -> argparse.ArgumentParser:
     report_parser.add_argument("--run-id", required=True)
     report_parser.add_argument("--manual-review", default=None)
     report_parser.add_argument("--reports-dir", default="reports")
+
+    sanitized_parser = subparsers.add_parser("export-sanitized", help="Generate a portfolio-safe sanitized report.")
+    sanitized_parser.add_argument("--run-id", required=True)
+    sanitized_parser.add_argument("--manual-review", default=None)
+    sanitized_parser.add_argument("--output-dir", default="portfolio_sample")
     return parser
 
 
@@ -147,6 +154,15 @@ def cmd_report(args: argparse.Namespace) -> int:
     markdown_path, html_path = generate_report(run_dir, manual_review, Path(args.reports_dir))
     print(f"Markdown report: {markdown_path}")
     print(f"HTML report: {html_path}")
+    return 0
+
+
+def cmd_export_sanitized(args: argparse.Namespace) -> int:
+    run_dir = Path("runs") / args.run_id
+    manual_review = Path(args.manual_review) if args.manual_review else run_dir / "manual_review.csv"
+    markdown_path, html_path = generate_sanitized_portfolio_report(run_dir, manual_review, Path(args.output_dir))
+    print(f"Sanitized Markdown report: {markdown_path}")
+    print(f"Sanitized HTML report: {html_path}")
     return 0
 
 

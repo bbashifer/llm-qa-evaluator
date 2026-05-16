@@ -205,6 +205,25 @@ The report includes:
 - a warning not to overgeneralize from one page/sample;
 - the conclusion that LLMs were used as a secondary QA aid and final findings require manual validation.
 
+## Export Sanitized Portfolio Artifact
+
+Full run folders can contain copied course text inside `review_context.md`, raw prompts, and raw model responses. Keep `runs/` and `reports/` local unless the source content is safe to publish.
+
+To create a portfolio-safe summary without raw source text:
+
+```bash
+python -m src.main export-sanitized --run-id <run_id> --manual-review runs/<run_id>/manual_review.csv
+```
+
+Outputs:
+
+```text
+portfolio_sample/model_comparison_sanitized.md
+portfolio_sample/model_comparison_sanitized.html
+```
+
+This sanitized artifact includes aggregate counts, model comparison tables, label summaries, and high-level examples. It intentionally excludes the source page text, raw model requests/responses, API keys, screenshots, and client-specific course details.
+
 ## Prompt Types
 
 `config/prompts.yaml` includes:
