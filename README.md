@@ -2,6 +2,13 @@
 
 This is a local developer tool for comparing how different LLMs review the same course or assessment content. It is meant for AI-assisted QA evaluation, not blind automated QA and not text-template generation.
 
+For a portfolio-friendly case study, start here:
+
+- [`portfolio_sample/README.md`](portfolio_sample/README.md) explains the QA workflow, sample results, and interpretation.
+- [`portfolio_sample/model_comparison_sanitized.md`](portfolio_sample/model_comparison_sanitized.md) is a supporting appendix generated from one manually reviewed run.
+
+The public portfolio artifacts intentionally exclude raw course content, raw model requests/responses, API keys, screenshots, and client-specific details.
+
 The workflow is:
 
 1. Inspect a course folder.
@@ -155,6 +162,8 @@ Fill:
 - `manual_notes`
 - `final_status`
 
+Use `manual_label` for the main classification of the model finding. Use `manual_notes` for the evidence-based reviewer decision. Use `final_status` for the action you would take after validation.
+
 Allowed `manual_label` values:
 
 - `valid_issue`
@@ -165,6 +174,37 @@ Allowed `manual_label` values:
 - `needs_manual_verification`
 - `missed_known_issue`
 - `not_enough_evidence`
+
+Suggested `manual_notes` style:
+
+- Keep notes short and specific.
+- Explain why the label was chosen.
+- Mention what was checked: source page, nearby text, code block, notebook, assessment config, screenshot description, or live run.
+- Do not paste confidential source text if the run may later be sanitized for a public portfolio artifact.
+
+Examples:
+
+| manual_label | Example manual_notes |
+| --- | --- |
+| `valid_issue` | Confirmed in source page. The explanation and code imply different behavior. |
+| `false_positive` | Model misread the term in context; nearby paragraph already clarifies it. |
+| `useful_suggestion` | Not a required fix, but the recommendation would improve clarity for beginners. |
+| `duplicate` | Same underlying issue as finding `abc123`; keep the clearer finding. |
+| `too_generic` | Comment is broadly true but does not point to a specific fixable issue. |
+| `needs_manual_verification` | Requires running the notebook or checking the rendered student-facing page. |
+| `not_enough_evidence` | Source snippet is insufficient to confirm or reject the issue. |
+
+Suggested `final_status` values:
+
+| final_status | When to use |
+| --- | --- |
+| `accepted_issue` | The finding is a real issue that should be fixed. |
+| `accepted_suggestion` | The finding is optional but useful. |
+| `rejected_false_positive` | The finding is incorrect after manual review. |
+| `merged_duplicate` | The finding duplicates another accepted item. |
+| `verification_required` | The finding needs a live run, rendered-page check, or cross-page check. |
+| `known_issue_added` | A manually known issue was added for comparison. |
+| `no_action` | No fix or follow-up is needed. |
 
 You can recreate or refresh the review file after normalizing findings:
 
