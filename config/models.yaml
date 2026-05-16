@@ -1,0 +1,24 @@
+defaults:
+  temperature: 0.1
+  max_tokens: 2500
+  timeout_seconds: 120
+  retries: 3
+
+# Update this list with the exact OpenRouter model IDs you want to compare.
+# Paid models can cost money. Free models may be rate-limited or unavailable.
+models:
+  - id: openai/gpt-5.2
+    label: GPT-5.2
+    enabled: true
+  - id: anthropic/claude-sonnet-4.6
+    label: Claude Sonnet 4.6
+    enabled: true
+  - id: google/gemini-2.5-flash
+    label: Gemini 2.5 Flash
+    enabled: true
+  - id: google/gemini-3.1-pro-preview
+    label: Gemini 3.1 Pro Preview
+    enabled: false
+  - id: deepseek/deepseek-v3.2
+    label: DeepSeek V3.2
+    enabled: false

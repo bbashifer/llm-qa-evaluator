@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized LLM QA Finding",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "model",
+    "prompt_id",
+    "title",
+    "category",
+    "severity",
+    "location",
+    "evidence_from_source",
+    "model_reasoning_summary",
+    "expected_behavior",
+    "actual_or_suspected_behavior",
+    "recommendation",
+    "confidence",
+    "needs_manual_verification"
+  ],
+  "properties": {
+    "finding_id": { "type": "string" },
+    "model": { "type": "string" },
+    "prompt_id": { "type": "string" },
+    "review_section": {
+      "type": "string",
+      "enum": [
+        "errors_required_fixes",
+        "cross_page_verification",
+        "additional_recommendation",
+        ""
+      ]
+    },
+    "issue_type": {
+      "type": "string",
+      "enum": [
+        "factual",
+        "contradiction",
+        "code",
+        "terminology",
+        "typo",
+        "grammar",
+        "punctuation",
+        "capitalization",
+        "heading_mismatch",
+        "clarity",
+        "alt_text",
+        "other",
+        ""
+      ]
+    },
+    "punctuation_importance": {
+      "type": "string",
+      "enum": [
+        "required_for_meaning",
+        "recommended_for_readability",
+        "optional_style",
+        "not_applicable",
+        ""
+      ]
+    },
+    "title": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "functionality",
+        "content_accuracy",
+        "technical_accuracy",
+        "code_or_command",
+        "screenshot_or_output",
+        "assessment_logic",
+        "formatting",
+        "clarity",
+        "user_flow",
+        "other"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "suggestion", "unknown"]
+    },
+    "location": { "type": "string" },
+    "evidence_from_source": { "type": "string" },
+    "model_reasoning_summary": { "type": "string" },
+    "expected_behavior": { "type": "string" },
+    "actual_or_suspected_behavior": { "type": "string" },
+    "recommendation": { "type": "string" },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "needs_manual_verification": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

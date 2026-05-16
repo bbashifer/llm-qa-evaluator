@@ -1,0 +1,22 @@
+.env
+.env.*
+.env *
+!.env.example
+runs/
+reports/
+inputassessment/**
+!inputassessment/
+!inputassessment/.gitkeep
+**/.ipynb_checkpoints/
+inputassessment/.settings
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
